@@ -36,7 +36,9 @@ Epic sits behind Cloudflare: a headless managed browser gets stuck on "Just a mo
 - `profile="user"` (existing-session, the user's real Chrome) when they are at the computer, or
 - a dedicated managed/remote profile with `headless: false` that the user signed into once via Browser handoff (Take control).
 
-Check `browser action=profiles` and use the profile recorded in the workspace notes for this skill. Never type store passwords; sign-in, 2FA and captchas are the user's (handoff). If no usable headed profile exists, report that as the blocker with the detected list instead of trying headless.
+On this host the profile is `games` (managed, `headless: false`, cdpPort 18803, shown through WSLg via a Gateway systemd drop-in that sets `DISPLAY=:0`). A headed Chromium passed Epic's Cloudflare check in ~8 s (2026-12-14). Pass `profile="games"` on every browser call. Elsewhere, check `browser action=profiles` and use the profile recorded in the workspace notes for this skill.
+
+First-time setup: open `https://store.epicgames.com/`, `https://store.steampowered.com/login/` and `https://www.gog.com/` in `games`, and hand off to the user to sign in to each. The logins persist in that profile. Never type store passwords; sign-in, 2FA and captchas are the user's (handoff). If no usable headed profile exists, report that as the blocker with the detected list instead of trying headless.
 
 ## 3. Claim per store
 
