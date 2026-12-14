@@ -52,12 +52,16 @@ Keep one tab per game, pass `targetId` from each response, and take a snapshot a
    - Header shows `Sign in` -> record `signed-out` and ask the user to sign in.
    - A gate saying it is unavailable in your region -> record `unavailable`.
    - Mature-content gate -> answer with the page's own control, then continue.
-3. After `Get`, a checkout appears, often in an iframe (full snapshot, or `frame=`). Repeat for up to about 60 s:
-   - `Device not supported` -> `Continue`.
-   - EULA or refund-policy dialog -> `I Agree` / `Accept`.
-   - Total must read free / 0. Then click `Place Order` or `Add to library` once.
-   - hCaptcha or a "security check" -> stop clicking, hand off to the user, record `captcha` if it is not cleared.
-4. Success = a thank-you or "download the launcher" prompt, or the buy button turning `In Library`. Record `claimed`. Anything else: `failed` with a short `--note`.
+3. After `Get`, snapshot again. Two shapes exist:
+   - **Instant:** the button turns `In Library` and a "FINAL STEP / Is Epic Games Launcher installed?" dialog appears. That is success: close it (`Close`) and record `claimed`. (Seen 2026-12-14.)
+   - **Checkout:** a checkout appears, often in an iframe (full snapshot, or `frame=`). Repeat for up to about 60 s:
+     - `Device not supported` -> `Continue`.
+     - EULA or refund-policy dialog -> `I Agree` / `Accept`.
+     - Total must read free / 0. Then click `Place Order` or `Add to library` once.
+     - hCaptcha or a "security check" -> stop clicking, hand off to the user, record `captcha` if it is not cleared.
+4. Success = a thank-you or launcher prompt, or the buy button turning `In Library`. Record `claimed`. Anything else: `failed` with a short `--note`.
+
+`Get` can claim with no further confirmation, so never press it as a test on anything the user did not ask for.
 
 Mystery-game slots may list the free-games hub instead of a product page. Open it, pick the tile marked `Free Now`, and continue from step 2.
 
