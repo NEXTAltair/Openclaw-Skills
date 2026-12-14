@@ -15,12 +15,18 @@ import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Optional ISO country (e.g. JP, DE). Store regions differ in what is free and
+// what is region-locked; unset uses each store's default.
+export const COUNTRY = (process.env.FREE_GAMES_COUNTRY || "").trim().toUpperCase();
+const countryOk = /^[A-Z]{2}$/.test(COUNTRY);
 export const EPIC_API_URL =
-  "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=JP&allowCountries=JP";
+  "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US" +
+  (countryOk ? `&country=${COUNTRY}&allowCountries=${COUNTRY}` : "");
 export const EPIC_PRODUCT_BASE = "https://store.epicgames.com/en-US";
 export const EPIC_FREE_GAMES_URL = "https://store.epicgames.com/en-US/free-games";
 export const STEAM_SEARCH_URL =
-  "https://store.steampowered.com/search/?sort_by=Price_ASC&maxprice=free&category1=998&specials=1&ndl=1&l=english&cc=JP";
+  "https://store.steampowered.com/search/?sort_by=Price_ASC&maxprice=free&category1=998&specials=1&ndl=1&l=english" +
+  (countryOk ? `&cc=${COUNTRY}` : "");
 export const GOG_HOMEPAGE_URL = "https://www.gog.com/en/";
 
 const STORES = ["epic", "steam", "gog"];

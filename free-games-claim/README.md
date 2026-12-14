@@ -19,9 +19,10 @@ node scripts/free_games.mjs list       # 今無料 + 予告
 node scripts/free_games.mjs pending    # まだ受け取っていないもの
 node scripts/free_games.mjs record --store epic --url <URL> --outcome claimed
 node --test tests/*.test.mjs
+FREE_GAMES_COUNTRY=JP node scripts/free_games.mjs pending   # 地域を指定
 ```
 
 ## 前提
 
-- Epic は headless ブラウザを Cloudflare で止める。画面ありで起動するプロファイル (`user` か `headless: false` の専用プロファイル) にストアへログインしておく。
+- Epic は headless ブラウザを Cloudflare で止める。画面ありで起動するプロファイルを用意し、各ストアへ一度ログインしておく。手順は [references/browser-setup.md](references/browser-setup.md)。
 - 拡張機能版にある IndieGala と Prime Gaming はまだ入れていない。
